@@ -1,0 +1,651 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --gold: #ffd77a;
+    --snow: #edf5ff;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--snow);
+    background: #071124;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.scene {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg, #030717 0%, #101e40 42%,
+        #244366 72%, #b6d3e8 100%
+    );
+}
+
+.stars {
+    position: absolute;
+    inset: 0 0 25%;
+    z-index: -2;
+    background-image:
+        radial-gradient(1px 1px at 15% 20%, white 90%, transparent),
+        radial-gradient(2px 2px at 65% 35%, #c4deff 90%, transparent),
+        radial-gradient(1px 1px at 40% 75%, white 90%, transparent);
+    background-size: 113px 137px, 237px 191px, 173px 211px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.moon {
+    position: absolute;
+    top: 12%;
+    right: 10%;
+    width: clamp(90px, 15vw, 220px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 32% 35%, #ffd4a2, transparent 35%),
+        radial-gradient(circle at 65% 68%, #cf6555, transparent 38%),
+        linear-gradient(145deg, #f4a56e, #dc775d 55%, #819fca);
+    box-shadow: 0 0 45px #ef9b6670, 0 0 100px #a4bfff40;
+    animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+.greeting {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 36px 12px 0;
+    animation: reveal 2s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    font-size: .8rem;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 7vw, 6.5rem);
+    color: var(--gold);
+    margin: 12px 0 0;
+    text-shadow: 0 0 25px #ffbb4480, 0 3px 6px #0008;
+    line-height: 1.05;
+}
+
+.subtitle {
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    margin: 8px 0;
+}
+
+.signature {
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    margin: 0;
+    color: #fff4dd;
+}
+
+.landscape {
+    position: relative;
+    height: clamp(340px, 48vw, 580px);
+    margin-top: 10px;
+}
+
+.forest {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65%;
+    background: #17374b;
+    clip-path: polygon(
+        0 45%, 4% 12%, 8% 42%, 12% 5%, 17% 40%,
+        21% 16%, 26% 49%, 31% 21%, 36% 46%,
+        42% 15%, 48% 46%, 54% 22%, 60% 45%,
+        66% 10%, 72% 40%, 78% 18%, 84% 42%,
+        89% 4%, 94% 38%, 98% 15%, 100% 35%,
+        100% 100%, 0 100%
+    );
+}
+
+.landscape::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -5%;
+    width: 110%;
+    height: 22%;
+    background: linear-gradient(#d9eafa, #9bbbd6);
+    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+    z-index: 1;
+}
+
+.tree {
+    position: absolute;
+    width: clamp(210px, 32vw, 420px);
+    height: 95%;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(110deg, #123e37, #237956, #0b302a);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 3px 3px #000);
+}
+
+.layer-1 { top: 5%; width: 40%; height: 34%; }
+.layer-2 { top: 23%; width: 61%; height: 36%; }
+.layer-3 { top: 42%; width: 81%; height: 35%; }
+.layer-4 { top: 60%; width: 100%; height: 32%; }
+
+.trunk {
+    position: absolute;
+    width: 12%;
+    height: 12%;
+    bottom: 0;
+    left: 44%;
+    background: #69432e;
+}
+
+.tree-star {
+    position: absolute;
+    top: -7%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffdb67;
+    font-size: clamp(32px, 5vw, 65px);
+    text-shadow: 0 0 15px #ffc43c, 0 0 35px #ffb300;
+    z-index: 4;
+    animation: starGlow 2s infinite alternate;
+}
+
+.light {
+    position: absolute;
+    width: clamp(6px, 1vw, 12px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--light);
+    box-shadow: 0 0 8px 3px var(--light);
+    animation: blink 1.8s infinite alternate;
+}
+
+.gift-garden {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 10px;
+    z-index: 3;
+}
+
+.gift {
+    border: 0;
+    background: var(--gift);
+    width: 58px;
+    height: 48px;
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 5px 10px #0004;
+    transition: transform .25s;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 42%;
+    top: 0;
+    width: 16%;
+    height: 100%;
+    background: #ffe19a;
+}
+
+.gift::after {
+    content: "🎀";
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    transform: translateX(-50%);
+    font-size: 25px;
+}
+
+.gift:hover, .gift:focus-visible {
+    transform: translateY(-8px) scale(1.08);
+}
+
+.actions {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 12px 0;
+    background: #b6d3e8;
+}
+
+button.main-button, .music-button {
+    border: 1px solid #e9bf65;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.main-button {
+    background: linear-gradient(135deg, #9b172b, #5c1020);
+    color: white;
+}
+
+.music-button {
+    background: #122743;
+    color: #fff;
+}
+
+.hint {
+    text-align: center;
+    color: #243d55;
+    background: #b6d3e8;
+    margin: 0;
+    padding: 12px 10px 20px;
+    font-size: .9rem;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+dialog {
+    width: min(90%, 420px);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 24px;
+    background: #101e35;
+    color: white;
+    box-shadow: 0 0 35px #0008;
+}
+
+dialog::backdrop {
+    background: #020612bb;
+    backdrop-filter: blur(5px);
+}
+
+dialog h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+dialog label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+dialog input, dialog textarea, dialog select {
+    width: 100%;
+    border: 1px solid #53647d;
+    background: #1b2b45;
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+#cancelGift {
+    background: transparent;
+    color: white;
+    border: 1px solid #718198;
+    border-radius: 24px;
+    padding: 10px 16px;
+}
+
+.message-content {
+    text-align: center;
+}
+
+.big-gift {
+    font-size: 60px;
+    animation: reveal .6s ease;
+}
+
+#giftMessage {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#giftSender {
+    color: var(--gold);
+    font-style: italic;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes twinkle {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+@keyframes moonGlow {
+    from { filter: brightness(.9); }
+    to { filter: brightness(1.15); }
+}
+
+@keyframes starGlow {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.4); }
+}
+
+@media (max-width: 600px) {
+    .greeting {
+        padding-top: 28px;
+    }
+
+    .moon {
+        top: 25%;
+        right: 4%;
+        width: 85px;
+    }
+
+    .landscape {
+        height: 370px;
+        margin-top: 35px;
+    }
+
+    .tree {
+        width: 230px;
+        height: 85%;
+    }
+
+    .gift {
+        width: 43px;
+        height: 36px;
+    }
+
+    .gift-garden {
+        gap: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* ===== NUEVO DISEÑO CINEMATOGRÁFICO ===== */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.scene {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+        180deg,
+        #020611 0%,
+        #09152c 35%,
+        #193451 65%,
+        #6686a0 100%
+    );
+}
+
+.greeting {
+    flex-shrink: 0;
+    padding: 2vh 10px 0;
+    z-index: 5;
+}
+
+.greeting h1 {
+    font-size: clamp(2rem, 6vw, 5.5rem);
+    margin: 4px 0;
+}
+
+.eyebrow {
+    margin: 4px 0;
+    font-size: clamp(.6rem, 1.2vw, .85rem);
+}
+
+.subtitle {
+    margin: 2px 0;
+    font-size: clamp(.85rem, 1.6vw, 1.3rem);
+}
+
+.signature {
+    font-size: clamp(1.3rem, 3vw, 2.6rem);
+}
+
+/* Luna */
+
+.moon {
+    top: 22%;
+    right: 9%;
+    width: clamp(75px, 13vw, 185px);
+    background: none;
+    box-shadow: none;
+    animation: moonGlow 6s ease-in-out infinite alternate;
+}
+
+.moon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Paisaje */
+
+.landscape {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+}
+
+.forest {
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    background: none;
+    clip-path: none;
+}
+
+.forest svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.landscape::after {
+    height: 15%;
+    background: linear-gradient(
+        180deg, #c5d9e7, #829eb5
+    );
+}
+
+/* Abeto principal */
+
+.tree {
+    width: min(38vw, 470px);
+    height: 96%;
+    bottom: 4%;
+    left: 50%;
+    z-index: 2;
+}
+
+.tree > svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.tree .tree-layer,
+.tree .tree-star,
+.tree .trunk {
+    display: none;
+}
+
+#lights {
+    display: none;
+}
+
+/* Regalos */
+
+.gift-garden {
+    bottom: 2%;
+    max-height: 22%;
+    overflow: auto;
+    padding: 20px 8px 5px;
+    gap: 10px;
+}
+
+.gift {
+    flex-shrink: 0;
+    width: clamp(34px, 5vw, 58px);
+    height: clamp(28px, 4vw, 48px);
+}
+
+/* Controles */
+
+.actions {
+    flex-shrink: 0;
+    background: #829eb5;
+    padding: 8px 10px;
+    gap: 8px;
+    z-index: 5;
+}
+
+.actions button {
+    padding: 8px 16px;
+    font-size: .9rem;
+}
+
+.hint {
+    flex-shrink: 0;
+    background: #829eb5;
+    padding: 2px 8px 8px;
+    font-size: .75rem;
+}
+
+/* Tabletas */
+
+@media (max-width: 900px) {
+
+    .tree {
+        width: min(52vw, 400px);
+    }
+
+    .moon {
+        right: 6%;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+    .greeting {
+        padding-top: 2vh;
+    }
+
+    .greeting h1 {
+        font-size: clamp(2rem, 9vw, 3.3rem);
+    }
+
+    .moon {
+        top: 26%;
+        right: 5%;
+        width: 75px;
+    }
+
+    .tree {
+        width: 72vw;
+        height: 83%;
+        bottom: 5%;
+    }
+
+    .gift-garden {
+        bottom: 0;
+    }
+
+    .actions button {
+        font-size: .8rem;
+        padding: 8px 12px;
+    }
+
+    .hint {
+        font-size: .7rem;
+    }
+}
+
+/* Pantallas horizontales */
+
+@media (max-height: 500px) {
+
+    .greeting {
+        padding-top: 2px;
+    }
+
+    .greeting h1 {
+        font-size: 2rem;
+    }
+
+    .signature {
+        font-size: 1.2rem;
+    }
+
+    .eyebrow, .hint {
+        display: none;
+    }
+
+    .tree {
+        height: 95%;
+    }
+}

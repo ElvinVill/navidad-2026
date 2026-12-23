@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071124">
+    <title>Feliz Navidad 2026 | Elvin Villatoro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <main class="scene">
+        <div class="stars" aria-hidden="true"></div>
+        <div class="moon" aria-hidden="true"></div>
+
+        <header class="greeting">
+            <p class="eyebrow">Navidad 2026</p>
+            <h1>Feliz Navidad</h1>
+            <p class="subtitle">Te desea</p>
+            <p class="signature">Elvin Villatoro</p>
+        </header>
+
+        <section class="landscape" aria-label="Paisaje navideño">
+            <div class="forest" aria-hidden="true"></div>
+
+            <div class="tree" aria-hidden="true">
+                <div class="tree-star">★</div>
+                <div class="tree-layer layer-1"></div>
+                <div class="tree-layer layer-2"></div>
+                <div class="tree-layer layer-3"></div>
+                <div class="tree-layer layer-4"></div>
+                <div class="trunk"></div>
+                <div id="lights"></div>
+            </div>
+
+            <div id="giftGarden" class="gift-garden"></div>
+        </section>
+
+        <div class="actions">
+            <button id="addGift" class="main-button">
+                🎁 Dejar un regalo
+            </button>
+            <button id="musicButton" class="music-button"
+                    aria-label="Activar música" aria-pressed="false">
+                ♫ Música
+            </button>
+        </div>
+
+        <p class="hint">Toca un regalo para descubrir su mensaje.</p>
+    </main>
+
+    <dialog id="giftDialog">
+        <form id="giftForm">
+            <h2>🎁 Deja un regalo</h2>
+
+            <label for="sender">Tu nombre</label>
+            <input id="sender" maxlength="40" required
+                   placeholder="Escribe tu nombre">
+
+            <label for="message">Mensaje navideño</label>
+            <textarea id="message" maxlength="300" required
+                      placeholder="Escribe tu mensaje..."></textarea>
+
+            <label for="giftColor">Color del regalo</label>
+            <select id="giftColor">
+                <option value="red">Rojo</option>
+                <option value="gold">Dorado</option>
+                <option value="green">Verde</option>
+                <option value="purple">Morado</option>
+                <option value="blue">Azul</option>
+            </select>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelGift">Cancelar</button>
+                <button type="submit" class="main-button">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="messageDialog">
+        <div class="message-content">
+            <div class="big-gift">🎁</div>
+            <h2>Un mensaje navideño</h2>
+            <p id="giftMessage"></p>
+            <p id="giftSender"></p>
+            <button id="closeMessage" class="main-button">Cerrar</button>
+        </div>
+    </dialog>
+
+    <audio id="music" autoplay loop preload="auto">
+        <source src="assets/audio/navidad.mp3" type="audio/mpeg">
+    </audio>
+
+</body>
+</html>
