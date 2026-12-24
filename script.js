@@ -245,6 +245,30 @@ document.getElementById("closeMessage").addEventListener("click", () => {
 });
 
 // Cargar regalos compartidos desde Supabase
+//loadGifts();
+
+// Actualización automática de regalos
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+supabaseClient
+    .channel("regalos")
+    .on(
+        "postgres_changes",
+        {
+            event: "INSERT",
+            schema: "public",
+            table: "regalos"
+        },
+        () => {
+            loadGifts();
+        }
+    )
+    .subscribe();
+
+// Cargar regalos al entrar a la página
 loadGifts();
 
 // Música ambiental opcional
