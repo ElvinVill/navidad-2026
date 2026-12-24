@@ -94,6 +94,12 @@ reducedMotion.addEventListener("change", startSnow);
 startSnow();
 
 // Regalos y mensajes
+
+// ===== REGALOS Y MENSAJES CON SUPABASE =====
+
+const SUPABASE_URL = "https://dadjhlwhbhtvxawvkcch.supabase.co";
+const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+
 const giftDialog = document.getElementById("giftDialog");
 const messageDialog = document.getElementById("messageDialog");
 const giftForm = document.getElementById("giftForm");
@@ -107,35 +113,48 @@ const giftColors = {
     blue: "#2878c5"
 };
 
-const storageKey = "navidad_2026_gifts";
-
 const welcomeGift = {
     sender: "Elvin Villatoro",
     message: "¡Feliz Navidad! Que esta noche esté llena de paz, alegría y momentos inolvidables.",
     color: "red"
 };
 
-function loadGifts() {
+let gifts = [];
+
+async function loadGifts() {
     try {
-        const saved = JSON.parse(localStorage.getItem(storageKey));
-        return Array.isArray(saved) ? saved : [];
-    } catch {
-        return [];
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/regalos?select=id,nombre,mensaje,color&order=created_at.asc`,
+            {
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("No se pudieron cargar los regalos.");
+        }
+
+        const data = await response.json();
+
+        gifts = data.map(item => ({
+            id: item.id,
+            sender: item.nombre,
+            message: item.mensaje,
+            color: item.color
+        }));
+
+        renderGifts();
+
+    } catch (error) {
+        console.error("Error cargando regalos:", error);
+        alert("No se pudieron cargar los regalos. Intenta actualizar la página.");
     }
 }
 
-let gifts = loadGifts();
-
-function saveGifts() {
-    try {
-        localStorage.setItem(storageKey, JSON.stringify(gifts));
-        return true;
-    } catch {
-        return false;
-    }
-}
-
-function showMessage(gift) {
+async function showMessage(gift) {
     document.getElementById("giftMessage").textContent = gift.message;
     document.getElementById("giftSender").textContent =
         `Con cariño, ${gift.sender}`;
@@ -148,14 +167,22 @@ function renderGifts() {
 
     [welcomeGift, ...gifts].forEach(gift => {
         const button = document.createElement("button");
+
         button.className = "gift";
         button.type = "button";
+
         button.style.setProperty(
             "--gift", giftColors[gift.color] || giftColors.red
         );
-        button.setAttribute("aria-label", `Abrir regalo de ${gift.sender}`);
+
+        button.setAttribute(
+            "aria-label", `Abrir regalo de ${gift.sender}`
+        );
+
         button.title = `Regalo de ${gift.sender}`;
+
         button.addEventListener("click", () => showMessage(gift));
+
         garden.appendChild(button);
     });
 }
@@ -168,7 +195,7 @@ document.getElementById("cancelGift").addEventListener("click", () => {
     giftDialog.close();
 });
 
-giftForm.addEventListener("submit", event => {
+giftForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const sender = document.getElementById("sender").value.trim();
@@ -177,22 +204,48 @@ giftForm.addEventListener("submit", event => {
 
     if (!sender || !message) return;
 
-    gifts.push({ sender, message, color });
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/regalos`,
+            {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                },
+                body: JSON.stringify({
+                    nombre: sender,
+                    mensaje: message,
+                    color: color
+                })
+            }
+        );
 
-    if (!saveGifts()) {
-        alert("No se pudo guardar el regalo en este navegador.");
+        if (!response.ok) {
+            throw new Error(await response.text());
+        }
+
+        giftForm.reset();
+        giftDialog.close();
+
+        await loadGifts();
+
+        alert("¡Tu regalo navideño se publicó correctamente! 🎄");
+
+    } catch (error) {
+        console.error("Error publicando regalo:", error);
+        alert("No se pudo publicar el regalo. Intenta nuevamente.");
     }
-
-    renderGifts();
-    giftForm.reset();
-    giftDialog.close();
 });
 
 document.getElementById("closeMessage").addEventListener("click", () => {
     messageDialog.close();
 });
 
-renderGifts();
+// Cargar regalos compartidos desde Supabase
+loadGifts();
 
 // Música ambiental opcional
 const music = document.getElementById("music");
