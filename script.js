@@ -100,6 +100,11 @@ startSnow();
 const SUPABASE_URL = "https://dadjhlwhbhtvxawvkcch.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KRsnflVkQEchNttdD_IjRw_04nV4bjc";
 
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 const giftDialog = document.getElementById("giftDialog");
 const messageDialog = document.getElementById("messageDialog");
 const giftForm = document.getElementById("giftForm");
@@ -245,6 +250,43 @@ document.getElementById("closeMessage").addEventListener("click", () => {
 });
 
 // Cargar regalos compartidos desde Supabase
+// ===== ACTUALIZACIONES EN TIEMPO REAL =====
+
+supabase
+    .channel("regalos-en-vivo")
+    .on(
+        "postgres_changes",
+        {
+            event: "INSERT",
+            schema: "public",
+            table: "regalos"
+        },
+        (payload) => {
+
+            const item = payload.new;
+
+            // Evitar regalos duplicados
+            if (gifts.some(gift => gift.id === item.id)) {
+                return;
+            }
+
+            gifts.push({
+                id: item.id,
+                sender: item.nombre,
+                message: item.mensaje,
+                color: item.color
+            });
+
+            renderGifts();
+
+            console.log("¡Nuevo regalo recibido! 🎁");
+        }
+    )
+    .subscribe((status) => {
+        console.log("Estado de Realtime:", status);
+    });
+
+// Cargar regalos existentes
 loadGifts();
 
 // Música ambiental opcional
