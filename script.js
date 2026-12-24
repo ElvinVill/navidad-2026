@@ -98,7 +98,7 @@ startSnow();
 // ===== REGALOS Y MENSAJES CON SUPABASE =====
 
 const SUPABASE_URL = "https://dadjhlwhbhtvxawvkcch.supabase.co";
-const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "sb_publishable_KRsnflVkQEchNttdD_IjRw_04nV4bjc";
 
 const giftDialog = document.getElementById("giftDialog");
 const messageDialog = document.getElementById("messageDialog");
